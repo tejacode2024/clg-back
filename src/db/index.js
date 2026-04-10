@@ -1,10 +1,10 @@
 const mysql = require("mysql2/promise");
 
-const host     = process.env.DB_HOST;
-const port     = parseInt(process.env.DB_PORT || "3306");
-const user     = process.env.DB_USER;
-const password = process.env.DB_PASSWORD;
-const database = process.env.DB_NAME;
+const host     = process.env.MYSQLHOST;
+const port     = parseInt(process.env.MYSQLPORT || "3306");
+const user     = process.env.MYSQLUSER;
+const password = process.env.MYSQLPASSWORD;
+const database = process.env.MYSQLDATABASE;
 
 console.log(`🔌 DB config → host:${host} port:${port} user:${user} db:${database}`);
 
