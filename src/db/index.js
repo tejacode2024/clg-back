@@ -1,28 +1,34 @@
+// const mysql = require("mysql2/promise");
+
+// const host     = process.env.MYSQLHOST;
+// const port     = parseInt(process.env.MYSQLPORT || "3306");
+// const user     = process.env.MYSQLUSER;
+// const password = process.env.MYSQLPASSWORD;
+// const database = process.env.MYSQLDATABASE;
+
+// console.log(`🔌 DB config → host:${host} port:${port} user:${user} db:${database}`);
+
+// if (!host || !user || !password || !database) {
+//   console.error("❌ Missing DB environment variables. Check DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME");
+//   process.exit(1);
+// }
+
+// const pool = mysql.createPool({
+//   host,
+//   port,
+//   user,
+//   password,
+//   database,
+//   waitForConnections: true,
+//   connectionLimit: 10,
+//   queueLimit: 0,
+// });
+
 const mysql = require("mysql2/promise");
 
-const host     = process.env.MYSQLHOST;
-const port     = parseInt(process.env.MYSQLPORT || "3306");
-const user     = process.env.MYSQLUSER;
-const password = process.env.MYSQLPASSWORD;
-const database = process.env.MYSQLDATABASE;
+console.log("🔌 Using MYSQL_URL connection");
 
-console.log(`🔌 DB config → host:${host} port:${port} user:${user} db:${database}`);
-
-if (!host || !user || !password || !database) {
-  console.error("❌ Missing DB environment variables. Check DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME");
-  process.exit(1);
-}
-
-const pool = mysql.createPool({
-  host,
-  port,
-  user,
-  password,
-  database,
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
-});
+const pool = mysql.createPool(process.env.MYSQL_URL);
 
 /* ─── CREATE ALL TABLES ─── */
 async function initDB() {
